@@ -14,33 +14,26 @@
  * }
  */
 class Solution {
+    TreeNode prev = null ;
+    int minDiff = Integer.MAX_VALUE;
     public int getMinimumDifference(TreeNode root) {
 
-        // Brute force 
-        if(root== null) return 0;
-
-        List<Integer> list = new ArrayList<>();
-        inorder(root, list); // inorder traversal give sorted list in a BST 
-
-        int minDiff = Integer.MAX_VALUE;
-
-        for (int i=0;i<list.size()-1;i++){
-
-            int diff = list.get(i+1)- list.get(i);
-
-            minDiff  = Math.min(minDiff, diff);
-
-        }
+        inorder(root);
 
         return minDiff;
-
         
     }
-    public void inorder(TreeNode root, List<Integer> list){
-        if(root== null) return;
 
-        inorder(root.left, list);
-        list.add(root.val);
-        inorder(root.right, list);
+    public void inorder(TreeNode root){
+        if(root==null) return;
+
+        inorder(root.left);
+        if(prev != null){
+            minDiff = Math.min(minDiff, (root.val - prev.val));
+        }
+
+        prev = root;
+
+        inorder(root.right);
     }
 }
