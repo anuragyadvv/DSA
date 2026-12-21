@@ -1,33 +1,41 @@
 class Solution {
+    int currNum = 0;
+    int currFreq = 0;
+    int maxFreq = 0;
+    List<Integer> result = new ArrayList<>();
+
     public int[] findMode(TreeNode root) {
-        Map<Integer, Integer> map = new HashMap<>();
-        inorder(root, map);
+        dfs(root);
 
-        int maxFreq = Integer.MIN_VALUE;
-        for (int key : map.keySet()) {
-            maxFreq = Math.max(maxFreq, map.get(key));
+        // Convert List<Integer> to int[]
+        int[] ans = new int[result.size()];
+        for (int i = 0; i < result.size(); i++) {
+            ans[i] = result.get(i);
         }
-
-        List<Integer> list = new ArrayList<>();
-        for (int key : map.keySet()) {
-            if (map.get(key) == maxFreq) {
-                list.add(key);
-            }
-        }
-
-        int[] result = new int[list.size()];
-        for (int i = 0; i < list.size(); i++) {
-            result[i] = list.get(i);
-        }
-
-        return result;
+        return ans;
     }
 
-    public void inorder(TreeNode root, Map<Integer, Integer> map) {
+    public void dfs(TreeNode root) {
         if (root == null) return;
 
-        inorder(root.left, map);
-        map.put(root.val, map.getOrDefault(root.val, 0) + 1);
-        inorder(root.right, map);
+        dfs(root.left);
+
+        if (root.val == currNum) {
+            currFreq++;
+        } else {
+            currNum = root.val;
+            currFreq = 1;
+        }
+
+        if (currFreq > maxFreq) {
+            result.clear(); // Fix: use .clear() instead of {}
+            maxFreq = currFreq;
+        }
+
+        if (currFreq == maxFreq) {
+            result.add(root.val);
+        }
+
+        dfs(root.right);
     }
 }
